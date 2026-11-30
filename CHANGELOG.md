@@ -3,6 +3,8 @@ CHANGELOG
 
 [Next release](https://github.com/rebing/graphql-laravel-select-fields/compare/1.0.0...master)
 
+- Require `rebing/graphql-laravel` 10.3.0 or later in the 10.x series for PHP 8.6 compatibility.
+
 1.0.0
 -----
 
