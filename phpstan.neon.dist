@@ -28,9 +28,3 @@ parameters:
         -
           message: '/Call to an undefined method Mockery\\/'
           identifier: method.notFound
-        # Mass ignore nullable model property access in tests
-        # See also https://github.com/larastan/larastan/issues/611
-        -
-          path: tests/*
-          message: '/Cannot access property \$[a-z]+ on Rebing\\GraphQL\\Tests\\Support\\Models\\[A-Za-z]+\|null./'
-          identifier: property.nonObject
