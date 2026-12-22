@@ -231,18 +231,19 @@ SQL,
             'user_id' => $user->id,
         ]);
 
+        // Older graphql-php versions prepend fragment fields; newer ones preserve query order.
         $graphql = <<<'GRAPHQL'
 {
   userQuery {
     id
     likes{
       likable{
-        id
-        title
         ...on Post {
           created_at
           alias_updated_at
         }
+        id
+        title
       }
     }
   }
@@ -269,10 +270,10 @@ SQL,
                         'likes' => [
                             [
                                 'likable' => [
-                                    'id' => (string) $post->id,
-                                    'title' => $post->title,
                                     'created_at' => $post->created_at->toDateTimeString(),
                                     'alias_updated_at' => $post->updated_at->toDateTimeString(),
+                                    'id' => (string) $post->id,
+                                    'title' => $post->title,
                                 ],
                             ],
                         ],
